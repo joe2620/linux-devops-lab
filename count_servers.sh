@@ -1,13 +1,15 @@
 #!/bin/bash
-firstcommand=$1
-if [ ! -f "$firstcommand" ]; then
-echo "Error: File not found"
-exit 1
+for logfile in *.log;do
+
+if [ ! -f "$logfile" ];then
+echo "Error:No .log files found"
+exit 1 
 fi
 
-error_count=$(grep -i "error" "$firstcommand" | wc -l)
-if [ "$error_count" -gt 2 ]; then
-echo "Alert: $firstcommand has $error_count error"
+error_count=$(grep -i "error" "$logfile" | wc -l)
+if [ "$error_count" -gt 2 ];then
+echo "Alert: $logfile has $error_count error"
 else
-echo "Ok: $firstcommand has $error_count errors"
+echo "Ok: $logfile has $error_count errors"
 fi
+done
