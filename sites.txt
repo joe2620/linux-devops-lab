@@ -1,0 +1,3 @@
+google.com
+github.com
+this-site-does-not-exit.invalid

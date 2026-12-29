@@ -1,13 +1,15 @@
 #!/bin/bash
+LOGFILE="/home/userjoy/linux-devops-lab/netcheck.log"
+SITES="/home/userjoy/linux-devops-lab/sites.txt"
 
-LOGFILE="netcheck.log"
-
-if [ $# -eq 0 ]; then
-  echo "Enter the website"
-exit 1
+if [ ! -f "$SITES" ]; then
+  echo "sites.txt not found" >> "$LOGFILE"
+  exit 1
 fi
 
-for TARGET in "$@";do
+while read -r TARGET; do
+  [ -z "$TARGET" ] && continue
+
   TIME=$(date "+%Y-%m-%d %H-%M-%S")
   echo "---Checking $TARGET---"
 
@@ -34,4 +36,4 @@ else
   
 fi
 
-done
+done < "$SITES"
